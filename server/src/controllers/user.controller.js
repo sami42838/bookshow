@@ -46,11 +46,19 @@ async function createUser(req, res) {
     const normalizedEmail = String(email).trim().toLowerCase();
     const trimmedName = String(name).trim();
 
-    if (trimmedName.length < 5) {
+    if (trimmedName.length < 2) {
       return res.status(400).json({
         success: false,
-        message: "Name must be at least 5 characters long",
-        error: "Name must be at least 5 characters long",
+        message: "Name must be at least 2 characters long",
+        error: "Name must be at least 2 characters long",
+      });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid email address",
+        error: "Please provide a valid email address",
       });
     }
 
@@ -140,6 +148,14 @@ async function loginUser(req, res) {
     existingUser.lastLogin = new Date();
     await existingUser.save();
 
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({
+        success: false,
+        message: "Server authentication is not configured (missing JWT_SECRET)",
+        error: "Server authentication is not configured (missing JWT_SECRET)",
+      });
+    }
+
     const payload = {
       userId: existingUser._id.toString(),
     };
@@ -223,11 +239,11 @@ async function updateProfile(req, res) {
 
     if (name !== undefined) {
       const trimmed = String(name).trim();
-      if (trimmed.length < 5) {
+      if (trimmed.length < 2) {
         return res.status(400).json({
           success: false,
-          message: "Name must be at least 5 characters long",
-          error: "Name must be at least 5 characters long",
+          message: "Name must be at least 2 characters long",
+          error: "Name must be at least 2 characters long",
         });
       }
       updates.name = trimmed;

@@ -67,10 +67,19 @@ app.get("/", (req, res) => {
   res.status(200).send("Server is Running");
 });
 
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    status: "ok",
+app.get("/api/health", async (req, res) => {
+  let dbError = null;
+  try {
+    await connectDB();
+  } catch (err) {
+    dbError = err.message;
+  }
+
+  res.status(dbError ? 500 : 200).json({
+    status: dbError ? "error" : "ok",
     dbState: mongoose.connection.readyState,
+    dbName: mongoose.connection.name || null,
+    ...(dbError ? { dbError } : {}),
     timestamp: new Date().toISOString(),
   });
 });

@@ -40,8 +40,8 @@ const Register = () => {
         return;
       }
 
-      if (trimmedName.length < 5) {
-        toast.error("Full name must be at least 5 characters long");
+      if (trimmedName.length < 2) {
+        toast.error("Full name must be at least 2 characters long");
         return;
       }
 
