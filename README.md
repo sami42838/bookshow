@@ -702,7 +702,7 @@ npm install
 
 ## 👥 Authors
 
-- **Govindswamy** - (https://github.com/govindswamy26)
+- **samiulla** - (https://github.com/sami42838)
 
 ## 🙏 Acknowledgments
 
