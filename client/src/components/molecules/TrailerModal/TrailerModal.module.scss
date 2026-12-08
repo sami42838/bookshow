@@ -1,0 +1,28 @@
+.wrapper {
+  width: min(820px, 86vw);
+  background: var(--dark);
+  color: var(--white);
+  padding: 20px 24px 24px;
+}
+
+.title {
+  font-size: var(--fs-xl);
+  margin-bottom: 14px;
+  padding-right: 36px;
+}
+
+.playerBox {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading {
+  color: var(--gray);
+  font-size: var(--fs-md);
+}
