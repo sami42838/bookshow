@@ -39,6 +39,7 @@ const movieSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const movies = mongoose.model("Movies", movieSchema);
+const moviesCollection = process.env.MOVIES_COLLECTION || "shows";
+const movies = mongoose.model("Movies", movieSchema, moviesCollection);
 
 module.exports = movies;

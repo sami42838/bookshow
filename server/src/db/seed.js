@@ -1,6 +1,7 @@
 const path = require("path");
 require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
 const mongoose = require("mongoose");
+const connectDB = require("./index");
 const Movies = require("../model/movies.model");
 
 const SAMPLE_MOVIES = [
@@ -213,8 +214,8 @@ async function seedMovies() {
     process.exit(1);
   }
 
-  await mongoose.connect(mongoUri);
-  console.log("Connected to MongoDB for seeding...");
+  await connectDB();
+  console.log("Connected to MongoDB (db: bookmyshow, collection: shows) for seeding...");
 
   let upserted = 0;
   for (const movie of SAMPLE_MOVIES) {

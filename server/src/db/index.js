@@ -6,6 +6,15 @@ if (!cached) {
   cached = global.__mongooseCache = { conn: null, promise: null };
 }
 
+function resolveDbName(mongoUri) {
+  if (process.env.MONGODB_DB) {
+    return process.env.MONGODB_DB;
+  }
+  const withoutQuery = String(mongoUri).split("?")[0];
+  const match = /^mongodb(?:\+srv)?:\/\/[^/]+\/([^/]+)$/.exec(withoutQuery);
+  return match && match[1] ? undefined : "bookmyshow";
+}
+
 async function connectDB() {
   const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
   if (!mongoUri) {
@@ -17,8 +26,14 @@ async function connectDB() {
   }
 
   if (!cached.promise) {
+    const dbName = resolveDbName(mongoUri);
+    const options = {
+      bufferCommands: false,
+      ...(dbName ? { dbName } : {}),
+    };
+
     cached.promise = mongoose
-      .connect(mongoUri, { bufferCommands: false })
+      .connect(mongoUri, options)
       .then((mongooseInstance) => {
         console.log("Connected to MongoDB");
         return mongooseInstance;
