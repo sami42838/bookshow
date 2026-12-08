@@ -9,15 +9,28 @@ const connectDB = require("./src/db");
 
 const app = express();
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+const defaultOrigins = [
+  "http://localhost:5173",
+  "https://client-khaki-chi-25.vercel.app",
+  "https://client-git-main-shaiksamiulla1313-3363s-projects.vercel.app",
+];
+
+const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins.join(","))
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
+
+const vercelProjectOriginPattern =
+  /^https:\/\/client(?:-[a-z0-9-]+)?-shaiksamiulla1313-3363s-projects\.vercel\.app$/;
 
 const corsOptions = {
   origin: (origin, callback) => {
     if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) {
+    const normalized = origin.replace(/\/+$/, "");
+    if (
+      allowedOrigins.includes(normalized) ||
+      vercelProjectOriginPattern.test(normalized)
+    ) {
       return callback(null, true);
     }
     console.log(
